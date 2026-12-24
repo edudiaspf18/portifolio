@@ -1,15 +1,17 @@
 import { expect, test } from '@playwright/test';
 
-test('8 cards, 2 com link ao vivo, 5 "em breve", 1 acadêmico, sem href vazio', async ({ page }) => {
+test('9 cards, 4 com link ao vivo, 4 sem link, 1 acadêmico, sem href vazio', async ({ page }) => {
   await page.goto('/pt');
-  await expect(page.getByTestId('project-card')).toHaveCount(8);
-  await expect(page.getByTestId('project-link')).toHaveCount(2);
-  await expect(page.getByTestId('project-soon')).toHaveCount(5);
+  await expect(page.getByTestId('project-card')).toHaveCount(9);
+  await expect(page.getByTestId('project-link')).toHaveCount(4);
+  await expect(page.getByTestId('project-soon')).toHaveCount(0);
   await expect(page.getByTestId('project-academic')).toHaveCount(1);
   const hrefs = await page.getByTestId('project-link').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
   expect(hrefs.sort()).toEqual([
-    'https://laura-ribs-semijoias.vercel.app',
+    'https://alianca.winnertecnologia.com.br',
+    'https://inutre.com',
     'https://unidasexpress.com.br',
+    'https://winnertecnologia.com.br',
   ]);
 });
 
@@ -27,10 +29,10 @@ test('nenhuma imagem de projeto quebrada (print ou placeholder)', async ({ page 
   const imgs = page.locator('[data-testid="project-card"] img');
   const imgCount = await imgs.count();
   const placeholderCount = await page.locator('[data-testid="project-card"]:not(:has(img))').count();
-  expect(imgCount).toBe(8);
+  expect(imgCount).toBe(9);
   expect(placeholderCount).toBe(0);
-  expect(imgCount + placeholderCount).toBe(8);
-  await expect(cards).toHaveCount(8);
+  expect(imgCount + placeholderCount).toBe(9);
+  await expect(cards).toHaveCount(9);
 
   // lazy loading: forca cada imagem a carregar
   for (let i = 0; i < imgCount; i++) {
@@ -54,14 +56,13 @@ test('botão "Ver mais no GitHub" abre o perfil em nova aba', async ({ page }) =
 
 test('projetos: prazo de entrega nos cards', async ({ page }) => {
   await page.goto('/pt');
-  const cards = page.getByTestId('project-card');
-  const delivery = (i: number) => cards.nth(i).getByTestId('project-delivery');
-  await expect(delivery(0)).toHaveText('Entregue em 7 dias');
-  await expect(delivery(1)).toHaveText('Entregue em 7 dias');
-  await expect(delivery(2)).toHaveText('Entregue em 2 semanas');
-  await expect(delivery(3)).toHaveText('Em andamento');
-  await expect(delivery(4)).toHaveText('Em andamento');
-  await expect(delivery(5)).toHaveText('Entregue em 7 dias');
+  const delivery = (name: string) =>
+    page.getByTestId('project-card').filter({ has: page.getByRole('heading', { name, exact: true }) }).getByTestId('project-delivery');
+  await expect(delivery('Winner Tech')).toHaveText('Entregue em 7 dias');
+  await expect(delivery('Inutre')).toHaveText('Manutenção contínua');
+  await expect(delivery('Winner Tech')).toHaveText('Entregue em 7 dias');
+  await expect(delivery('Zelo')).toHaveText('Em andamento');
+  await expect(delivery('Selo')).toHaveText('Protótipo no Figma');
   await page.goto('/en');
-  await expect(page.getByTestId('project-card').nth(2).getByTestId('project-delivery')).toHaveText('Delivered in 2 weeks');
+  await expect(delivery('Winner Tech')).toHaveText('Delivered in 7 days');
 });

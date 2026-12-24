@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../components/winnertech/winnertech.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -214,4 +215,20 @@ html:not([data-intro="seen"]) {
   html:not([data-intro="seen"]) {
     --intro-delay: 0.3s;
   }
+}
+
+/* Sem mouse (celular): o print do projeto rola junto com a página. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .shot-touch-scroll {
+      animation: shot-touch-scroll linear both;
+      animation-timeline: view();
+      animation-range: cover 25% cover 80%;
+    }
+  }
+}
+
+@keyframes shot-touch-scroll {
+  from { object-position: top; }
+  to { object-position: bottom; }
 }

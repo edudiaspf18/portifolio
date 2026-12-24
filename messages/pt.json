@@ -73,8 +73,7 @@
   },
   "projects": {
     "title": "Projetos",
-    "intro": "Landing pages, e-commerce e produtos para clientes reais, com o prazo de cada entrega.",
-    "soon": "Em breve",
+    "intro": "Sites, e-commerce e produtos: o que já foi entregue e o que está em desenvolvimento.",
     "visit": "Visitar site",
     "more": "Ver mais no GitHub",
     "tags": {
@@ -88,48 +87,59 @@
       "whitelabel": "White-label",
       "ecommerce": "E-commerce",
       "lgpd": "LGPD",
-      "admin": "Painel admin"
+      "admin": "Painel admin",
+      "multitenant": "Multi-loja",
+      "wallet": "Apple e Google Wallet"
     },
     "items": {
-      "laura": {
-        "niche": "Semijoias em prata 925 · Anápolis, GO",
-        "description": "Vitrine online com abertura cinematográfica que avança com a rolagem; a cliente escolhe a peça e fecha pelo WhatsApp."
-      },
-      "esther": {
-        "niche": "Nutrição online · Anápolis, GO",
-        "description": "Atendimento online para todo o Brasil, avaliação presencial e agendamento via WhatsApp."
-      },
-      "ellora": {
-        "niche": "E-commerce de semijoias · Anápolis, GO",
-        "description": "E-commerce completo em WooCommerce que leva as vendas do Direct do Instagram para uma loja própria: filtro por aro e acabamento só com estoque, composições, selo de última unidade e checkout com Pix."
-      },
       "laco": {
         "niche": "Fidelidade white-label · Posto Marinheiro",
-        "description": "Plataforma de fidelidade com app do cliente e do frentista, painel admin e assinatura VIP via Pix, na marca de cada rede."
+        "description": "Fidelidade com app do cliente e do frentista, painel admin e assinatura VIP via Pix."
       },
       "caminu": {
         "niche": "App de viagens com IA · React Native",
-        "description": "Monta o roteiro da viagem com IA integrada: sugere destinos e pontos turísticos, é acessível para PcD, pet friendly e foge do mais do mesmo."
+        "description": "Roteiros de viagem com IA, acessível para PcD e pet friendly."
       },
       "winner": {
         "niche": "Institucional · Winner Tech",
-        "description": "Site que apresenta os sistemas Zelo, Alfa, Lume e Laço e a oferta de sites sob medida."
+        "description": "Site dos sistemas Zelo, Alfa, Lume e Laço e da oferta de sites sob medida."
       },
       "unidas": {
         "niche": "Logística · Unidas Express",
-        "description": "Consulta de cobertura: o cliente escolhe estado e cidade e vê se a entrega é no endereço ou só na retirada, com mapa do Brasil, empresas parceiras, tema escuro, contato por WhatsApp e página de privacidade."
+        "description": "Consulta de cobertura por estado e cidade, com mapa do Brasil e contato pelo WhatsApp."
       },
       "unidas-admin": {
         "niche": "Painel administrativo · Unidas Express",
-        "description": "Painel com login para a equipe incluir e remover cidades por estado, definir entrega ou retirada e acompanhar o histórico. Cada alteração atualiza o site do cliente. Acesso restrito, sem endereço público."
+        "description": "Painel com login para a equipe gerir cidades atendidas, com histórico. Acesso restrito."
+      },
+      "inutre": {
+        "niche": "E-commerce de cosméticos e suplementos",
+        "description": "Manutenção da loja: vitrine com kits de Natal, sacola lateral, checkout com CEP e segurança."
+      },
+      "alianca": {
+        "niche": "Móveis para escritório · Anápolis, GO",
+        "description": "Catálogo de cadeiras em novo design, com pedido de orçamento pelo WhatsApp."
+      },
+      "zelo": {
+        "niche": "Sistema para estética automotiva e oficina · Winner Tech",
+        "description": "Entrada do veículo com fotos, orçamento por link, ordem de serviço, nota fiscal e app Android."
+      },
+      "selo": {
+        "niche": "Cartão fidelidade digital",
+        "description": "Cartão de selos na Apple e na Google Wallet, com painel do lojista e modo caixa."
       }
     },
     "academic": "Projeto acadêmico · UniEVANGÉLICA",
     "delivery": {
-      "days3": "Entregue em 3 dias",
       "days7": "Entregue em 7 dias",
       "weeks2": "Entregue em 2 semanas",
-      "ongoing": "Em andamento"
+      "ongoing": "Em andamento",
+      "maintenance": "Manutenção contínua",
+      "prototype": "Protótipo no Figma"
+    },
+    "groups": {
+      "delivered": "Entregues",
+      "building": "Em desenvolvimento"
     }
   },
   "stack": {
@@ -161,7 +171,7 @@
   },
   "footer": {
     "rights": "© {year} Eduardo Dias.",
-    "built": "Anápolis, GO · Next.js e Tailwind."
+    "built": "Anápolis, GO"
   },
   "notFound": {
     "title": "Página não encontrada",
@@ -177,15 +187,15 @@
     "tag": "Anápolis, GO",
     "emphasisTitle": "Linguagens de ênfase",
     "emphasis": {
-      "typescript": "Tipagem estrita nas landings da Cecília e da Esther e no Laço.",
-      "react": "Interfaces das landings e o painel web do Laço. No celular, React Native no Caminu.",
-      "nextjs": "App Router, SEO e performance. Base das landings e deste portfólio.",
+      "typescript": "Tipagem estrita neste portfólio, na Aliança Móveis e no Zelo.",
+      "react": "Sites em Next.js e os painéis web do Zelo e do Laço. No celular, React Native no Caminu.",
+      "nextjs": "App Router, SEO e performance. Base deste portfólio, da Aliança Móveis e da Winner Tech.",
       "tailwind": "Todo o visual dos projetos recentes, com tokens e zero CSS solto.",
       "claude": "Claude Code no dia a dia. API e Agent SDK nos estudos de AI Engineering."
     },
     "stats": {
       "years": "anos em TI",
-      "landings": "landings entregues",
+      "projects": "projetos entregues",
       "languages": "idiomas"
     },
     "orbit": {

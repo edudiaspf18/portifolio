@@ -3,11 +3,13 @@ import { getTranslations } from "next-intl/server";
 import { SectionHeading } from "@/components/section-heading";
 import { ProjectCard } from "@/components/sections/project-card";
 import { buttonVariants } from "@/components/ui/button";
-import { projects } from "@/content/projects";
+import { projects, type ProjectStatus } from "@/content/projects";
 import { socials } from "@/content/socials";
 import { cn } from "@/lib/utils";
 
 const githubHref = socials.find((s) => s.id === "github")?.href;
+
+const statuses: readonly ProjectStatus[] = ["delivered", "building"];
 
 export async function ProjectsSection() {
   const t = await getTranslations("projects");
@@ -18,22 +20,31 @@ export async function ProjectsSection() {
         title={t("title")}
         intro={t("intro")}
       />
-      <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, i) => (
-          <ProjectCard
-            key={project.id}
-            index={i}
-            project={project}
-            niche={t(`items.${project.id}.niche`)}
-            description={t(`items.${project.id}.description`)}
-            soonLabel={t("soon")}
-            academicLabel={t("academic")}
-            visitLabel={t("visit")}
-            deliveryLabel={project.delivery ? t(`delivery.${project.delivery}`) : null}
-            tagLabels={project.tags.map((tag) => t(`tags.${tag}`))}
-          />
-        ))}
-      </div>
+      {statuses.map((status) => (
+        <div key={status} data-testid={`projects-${status}`} className="mt-12 md:mt-16">
+          <h3 className="border-b border-border pb-4 font-display text-2xl tracking-tight">
+            {t(`groups.${status}`)}
+          </h3>
+          <div className="mt-8 grid gap-8 md:grid-cols-2">
+            {projects
+              .filter((project) => project.status === status)
+              .map((project, i, group) => (
+                <ProjectCard
+                  key={project.id}
+                  index={i}
+                  featured={i === 0 && group.length % 2 === 1}
+                  project={project}
+                  niche={t(`items.${project.id}.niche`)}
+                  description={t(`items.${project.id}.description`)}
+                  academicLabel={t("academic")}
+                  visitLabel={t("visit")}
+                  deliveryLabel={project.delivery ? t(`delivery.${project.delivery}`) : null}
+                  tagLabels={project.tags.map((tag) => t(`tags.${tag}`))}
+                />
+              ))}
+          </div>
+        </div>
+      ))}
       {githubHref && (
         <div className="mt-12 flex justify-center">
           <a

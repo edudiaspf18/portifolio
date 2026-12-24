@@ -14,10 +14,10 @@ describe('about content', () => {
   it('toda ênfase tem iconId', () => {
     expect(emphasis.map((e) => e.iconId)).toEqual(['typescript', 'react', 'nextjs', 'tailwind', 'claude']);
   });
-  it('números: 5+ anos, 4 landings, 2 idiomas, com rótulos', () => {
+  it('números: 5+ anos, 5 projetos, 2 idiomas, com rótulos', () => {
     expect(stats.map((s) => [s.id, s.value, s.suffix])).toEqual([
       ['years', 5, '+'],
-      ['landings', 4, ''],
+      ['projects', 5, ''],
       ['languages', 2, ''],
     ]);
     for (const { id } of stats) {

@@ -13,34 +13,39 @@ describe('content', () => {
       expect(Object.keys(item).sort()).toEqual(['description', 'org', 'period', 'title']);
     }
   });
-  it('projects: 8 ids únicos numerados, kinds, imagens, textos pt/en', () => {
+  it('projects: 9 ids únicos numerados, kinds, imagens, textos pt/en', () => {
     const ids = projects.map((p) => p.id);
-    expect(ids).toEqual(['laura', 'esther', 'ellora', 'laco', 'caminu', 'winner', 'unidas', 'unidas-admin']);
-    expect(new Set(ids).size).toBe(8);
-    expect(projects.map((p) => p.number)).toEqual(['01', '02', '03', '04', '05', '06', '07', '08']);
+    expect(ids).toEqual(['winner', 'inutre', 'alianca', 'unidas', 'unidas-admin', 'zelo', 'selo', 'laco', 'caminu']);
+    expect(new Set(ids).size).toBe(9);
+    expect(projects.map((p) => p.number)).toEqual(['01', '02', '03', '04', '05', '06', '07', '08', '09']);
+    expect(projects.filter((p) => p.status === 'building').map((p) => p.id)).toEqual(['zelo', 'selo', 'laco', 'caminu']);
     expect(projects.filter((p) => p.url !== null).map((p) => [p.id, p.url])).toEqual([
-      ['laura', 'https://laura-ribs-semijoias.vercel.app'],
+      ['winner', 'https://winnertecnologia.com.br'],
+      ['inutre', 'https://inutre.com'],
+      ['alianca', 'https://alianca.winnertecnologia.com.br'],
       ['unidas', 'https://unidasexpress.com.br'],
     ]);
     expect(Object.fromEntries(projects.map((p) => [p.id, p.kind]))).toEqual({
-      laura: 'site',
-      esther: 'landing',
-      ellora: 'site',
       laco: 'product',
       caminu: 'academic',
       winner: 'site',
       unidas: 'site',
       'unidas-admin': 'product',
+      inutre: 'site',
+      alianca: 'site',
+      zelo: 'product',
+      selo: 'product',
     });
     expect(Object.fromEntries(projects.map((p) => [p.id, p.delivery]))).toEqual({
-      laura: 'days3',
-      esther: 'days7',
-      ellora: 'weeks2',
       laco: 'ongoing',
       caminu: 'ongoing',
       winner: 'days7',
       unidas: null,
       'unidas-admin': null,
+      inutre: 'maintenance',
+      alianca: null,
+      zelo: 'ongoing',
+      selo: 'prototype',
     });
     expect(projects.filter((p) => !p.hasImage)).toEqual([]);
     for (const messages of [pt, en]) {

@@ -1,0 +1,21 @@
+/* Abertura da assinatura WinnerTech. Importar no CSS global, depois do Tailwind. */
+@theme {
+  --animate-wt-draw: wt-draw 0.9s cubic-bezier(0.6, 0, 0.3, 1) 0.1s both;
+  --animate-wt-name: wt-name 0.4s ease-out 0.75s both;
+  --animate-wt-lift: wt-lift 0.65s cubic-bezier(0.7, 0, 0.3, 1) 1.35s both;
+
+  @keyframes wt-draw {
+    0% { stroke-dashoffset: 1; opacity: 0; }
+    2% { opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 1; }
+  }
+  @keyframes wt-name {
+    from { opacity: 0; translate: 0 0.5rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  /* A tela de abertura sobe com a borda em V, como o W da marca. */
+  @keyframes wt-lift {
+    from { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 135%, 0 100%); }
+    to { clip-path: polygon(0 0, 100% 0, 100% -35%, 50% 0, 0 -35%); visibility: hidden; }
+  }
+}
