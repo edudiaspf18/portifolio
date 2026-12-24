@@ -73,8 +73,7 @@
   },
   "projects": {
     "title": "Projects",
-    "intro": "Landing pages, e-commerce and products for real clients, with each delivery time.",
-    "soon": "Coming soon",
+    "intro": "Websites, e-commerce and products: what has been delivered and what is in development.",
     "visit": "Visit site",
     "more": "See more on GitHub",
     "tags": {
@@ -88,48 +87,59 @@
       "whitelabel": "White-label",
       "ecommerce": "E-commerce",
       "lgpd": "LGPD",
-      "admin": "Admin panel"
+      "admin": "Admin panel",
+      "multitenant": "Multi-tenant",
+      "wallet": "Apple and Google Wallet"
     },
     "items": {
-      "laura": {
-        "niche": "Sterling silver 925 jewelry · Anápolis, Brazil",
-        "description": "Online showcase with a cinematic opening that advances as you scroll; clients pick a piece and close the sale on WhatsApp."
-      },
-      "esther": {
-        "niche": "Online nutrition · Anápolis, Brazil",
-        "description": "Online care across Brazil, in-person assessment and booking via WhatsApp."
-      },
-      "ellora": {
-        "niche": "Jewelry e-commerce · Anápolis, Brazil",
-        "description": "Full WooCommerce e-commerce that moves Instagram DM sales to the brand's own store: ring size and finish filters showing only in-stock items, curated sets, a last-unit badge and Pix checkout."
-      },
       "laco": {
         "niche": "White-label loyalty · Posto Marinheiro",
-        "description": "Loyalty platform with customer and attendant apps, an admin panel and a Pix VIP subscription, branded for each chain."
+        "description": "Loyalty apps for customers and attendants, admin dashboard and VIP plan paid with Pix."
       },
       "caminu": {
         "niche": "AI travel app · React Native",
-        "description": "Plans the trip itinerary with built-in AI: suggests destinations and sights, is accessible for people with disabilities, pet friendly and avoids the usual routes."
+        "description": "AI travel itineraries, accessible and pet friendly."
       },
       "winner": {
         "niche": "Corporate · Winner Tech",
-        "description": "Site presenting the Zelo, Alfa, Lume and Laço systems and the custom website offer."
+        "description": "Website for the Zelo, Alfa, Lume and Laço systems and the custom website offer."
       },
       "unidas": {
         "niche": "Logistics · Unidas Express",
-        "description": "Coverage lookup: customers pick a state and city and see whether delivery is to the address or pickup only, with a Brazil map, partner companies, dark theme, WhatsApp contact and a privacy page."
+        "description": "Coverage lookup by state and city, with a map of Brazil and WhatsApp contact."
       },
       "unidas-admin": {
         "niche": "Admin panel · Unidas Express",
-        "description": "Login-protected panel where the team adds and removes cities by state, sets delivery or pickup and tracks the change history. Every change updates the client site. Restricted access, no public address."
+        "description": "Login panel for the team to manage served cities, with history. Restricted access."
+      },
+      "inutre": {
+        "niche": "Cosmetics and supplements e-commerce",
+        "description": "Store maintenance: Christmas kits showcase, side cart, postal code checkout and security."
+      },
+      "alianca": {
+        "niche": "Office furniture · Anápolis, Brazil",
+        "description": "Chair catalogue with a new design and quote requests on WhatsApp."
+      },
+      "zelo": {
+        "niche": "System for car detailing and repair shops · Winner Tech",
+        "description": "Vehicle check-in with photos, estimate by link, work order, invoice and Android app."
+      },
+      "selo": {
+        "niche": "Digital loyalty card",
+        "description": "Stamp card in Apple and Google Wallet, with merchant dashboard and checkout mode."
       }
     },
     "academic": "Academic project · UniEVANGÉLICA",
     "delivery": {
-      "days3": "Delivered in 3 days",
       "days7": "Delivered in 7 days",
       "weeks2": "Delivered in 2 weeks",
-      "ongoing": "In progress"
+      "ongoing": "In progress",
+      "maintenance": "Ongoing maintenance",
+      "prototype": "Figma prototype"
+    },
+    "groups": {
+      "delivered": "Delivered",
+      "building": "In development"
     }
   },
   "stack": {
@@ -161,7 +171,7 @@
   },
   "footer": {
     "rights": "© {year} Eduardo Dias.",
-    "built": "Anápolis, Brazil · Next.js and Tailwind."
+    "built": "Anápolis, Brazil"
   },
   "notFound": {
     "title": "Page not found",
@@ -177,15 +187,15 @@
     "tag": "Anápolis, Brazil",
     "emphasisTitle": "Languages of focus",
     "emphasis": {
-      "typescript": "Strict typing in the Cecília and Esther landing pages and in Laço.",
-      "react": "Landing page interfaces and the Laço web dashboard. On mobile, React Native in Caminu.",
-      "nextjs": "App Router, SEO and performance. The base of the landing pages and this portfolio.",
+      "typescript": "Strict typing in this portfolio, Aliança Móveis and Zelo.",
+      "react": "Next.js websites and the Zelo and Laço web dashboards. On mobile, React Native in Caminu.",
+      "nextjs": "App Router, SEO and performance. The base of this portfolio, Aliança Móveis and Winner Tech.",
       "tailwind": "All the styling in recent projects, with tokens and no loose CSS.",
       "claude": "Claude Code every day. API and Agent SDK in my AI Engineering studies."
     },
     "stats": {
       "years": "years in IT",
-      "landings": "landing pages delivered",
+      "projects": "projects delivered",
       "languages": "languages"
     },
     "orbit": {

@@ -9,6 +9,7 @@ interface ProjectRevealProps {
   children: ReactNode;
   index: number;
   className?: string;
+  wrapperClassName?: string;
 }
 
 // O observer fica num wrapper sem clip-path: o Chromium ignora elementos
@@ -17,12 +18,13 @@ export function ProjectReveal({
   children,
   index,
   className,
+  wrapperClassName,
 }: ProjectRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -60px 0px" });
 
   return (
-    <div ref={ref} className="h-full">
+    <div ref={ref} className={cn("h-full", wrapperClassName)}>
       <motion.article
         data-testid="project-card"
         initial={{ clipPath: "circle(0% at 12% 100%)" }}

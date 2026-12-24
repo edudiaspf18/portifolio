@@ -80,10 +80,10 @@ export default async function ResumePage({ params }: PageProps) {
             <section>
               <h2 className="font-mono text-[8pt] uppercase tracking-widest text-[#5c5850]">{r('sections.projects')}</h2>
               <ul className="mt-3 space-y-1.5">
-                {projects.map((p) => (
-                  <li key={p.id}>
-                    <span className="font-display text-[12.5pt]">{p.name}</span>
-                    <span className="text-[#5c5850]"> · {tp(`items.${p.id}.niche`)}</span>
+                {(['delivered', 'building'] as const).map((status) => (
+                  <li key={status}>
+                    <span className="font-display text-[12.5pt]">{tp(`groups.${status}`)}</span>
+                    <span className="text-[#5c5850]"> · {projects.filter((p) => p.status === status).map((p) => p.name).join(', ')}</span>
                   </li>
                 ))}
                 <li className="pt-1">{r('caminuLine')}</li>

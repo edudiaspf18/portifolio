@@ -10,7 +10,7 @@ test('sobre: foto carrega, texto e números finais', async ({ page }) => {
   await expect.poll(() => photo.evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await page.getByTestId('stats').scrollIntoViewIfNeeded();
   await expect(page.getByTestId('stat-years')).toHaveText('5+', { timeout: 5000 });
-  await expect(page.getByTestId('stat-landings')).toHaveText('4');
+  await expect(page.getByTestId('stat-projects')).toHaveText('5');
   await expect(page.getByTestId('stat-languages')).toHaveText('2');
 });
 

@@ -8,8 +8,8 @@ export function ProjectFrame() {
       <rect
         x="0.5"
         y="0.5"
-        rx="31"
-        ry="31"
+        rx="15"
+        ry="15"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.5"

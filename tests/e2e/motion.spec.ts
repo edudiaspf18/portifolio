@@ -44,7 +44,7 @@ test('reduced motion e sem JS: seções revelam sem scroll', async ({ browser })
 test('card sem URL não tem etiqueta de cursor', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/pt');
-  await expect(page.getByTestId('project-card').nth(1).getByTestId('cursor-label')).toHaveCount(0);
+  await expect(page.getByTestId('project-card').nth(4).getByTestId('cursor-label')).toHaveCount(0);
 });
 
 test('etiqueta de cursor fica dentro da imagem perto da borda direita', async ({ page }) => {
